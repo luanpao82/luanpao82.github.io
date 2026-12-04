@@ -1012,6 +1012,63 @@
       font-size: 12px;
     }
 
+    /* ── OBSIDIAN MAP ── */
+    .map-summary {
+      display: flex; flex-wrap: wrap; gap: 8px 18px;
+      font-family: var(--font); font-size: 11px; color: var(--text-dim);
+      letter-spacing: 0.06em; margin: -8px 0 18px;
+    }
+    .map-summary b { color: var(--text); font-weight: 600; }
+    .map-legend { display: inline-flex; align-items: center; gap: 6px; }
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .map-area {
+      border: 1px solid rgba(0,200,255,0.1);
+      border-radius: 12px;
+      background: rgba(0,200,255,0.025);
+      padding: 14px 14px 8px;
+      min-width: 0;
+    }
+    .map-area-head {
+      display: flex; align-items: baseline; gap: 8px;
+      padding-bottom: 10px; margin-bottom: 4px;
+      border-bottom: 1px solid rgba(0,200,255,0.1);
+    }
+    .map-area-head i { color: var(--cyan); font-size: 12px; }
+    .map-area-name { font-size: 14px; font-weight: 700; color: #fff; }
+    .map-area-key { font-family: var(--font); font-size: 10px; color: var(--text-dim); }
+    .map-area-count { margin-left: auto; font-family: var(--font); font-size: 11px; color: var(--cyan); }
+    .map-item {
+      display: grid; grid-template-columns: 10px 1fr auto;
+      gap: 0 8px; align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .map-item:last-child { border-bottom: none; }
+    .map-dot { width: 7px; height: 7px; border-radius: 50%; align-self: center; }
+    .map-dot.hot  { background: var(--cyan); box-shadow: 0 0 8px var(--cyan-glow); }
+    .map-dot.warm { background: rgba(0,200,255,0.45); }
+    .map-dot.cold { background: rgba(138,155,181,0.3); }
+    .map-name { font-size: 13px; font-weight: 600; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+    .map-name a { color: var(--text); text-decoration: none; border-bottom: 1px dotted rgba(0,200,255,0.5); }
+    .map-name a:hover { color: var(--cyan); }
+    .map-date { font-family: var(--font); font-size: 10px; color: var(--text-dim); white-space: nowrap; }
+    .map-desc {
+      grid-column: 2 / 4; font-size: 11.5px; line-height: 1.45;
+      color: var(--text-dim); margin-top: 2px;
+    }
+    .map-badges { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+    .map-badge {
+      font-family: var(--font); font-size: 9.5px; letter-spacing: 0.04em;
+      padding: 1px 6px; border-radius: 4px;
+      border: 1px solid rgba(0,200,255,0.18); color: rgba(0,200,255,0.75);
+    }
+    .map-badge.warn { border-color: rgba(255,190,80,0.35); color: #ffbe50; }
+    .map-badge.plain { border-color: rgba(138,155,181,0.25); color: var(--text-dim); }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
       .proj-grid { grid-template-columns: 1fr; }
@@ -1208,6 +1265,12 @@
     <div class="jarvis-status panel-reveal" id="jarvis-stats"></div>
 
     <div class="section-panel panel-reveal">
+      <h2>Obsidian Map <span class="h2-count" id="map-count"></span></h2>
+      <div class="map-summary" id="map-summary"></div>
+      <div class="map-grid" id="map-grid"></div>
+    </div>
+
+    <div class="section-panel panel-reveal">
       <h2>Current Projects <span class="h2-count" id="primary-count"></span></h2>
       <div class="proj-grid" id="primary-grid"></div>
     </div>
@@ -1398,6 +1461,256 @@
       ]
     },
   ];
+
+  // ── OBSIDIAN MAP DATA ──
+  // >>> OBSIDIAN_MAP_START — written by jarvis/scan-projects.py; do not edit between markers
+  const OBSIDIAN = {
+  "scanned": "2026-12-04",
+  "areas": [
+    {
+      "key": "10-Research",
+      "label": "Research",
+      "icon": "fa-flask",
+      "projects": [
+        {
+          "name": "Scholar Automation",
+          "folder": "10-Research/scholar-automation",
+          "desc": "Scholar/journal scraping, Zotero, ARNOVA history database",
+          "last": "2026-12-01",
+          "files": 106,
+          "git": false,
+          "dirty": 0,
+          "url": "https://luanpao82.github.io/arnova-history/"
+        },
+        {
+          "name": "Asian Nonprofit Research",
+          "folder": "10-Research/asian-nonprofit",
+          "desc": "Text analysis of nonprofit research in 8 Asian countries",
+          "last": "2026-11-17",
+          "files": 161,
+          "git": true,
+          "dirty": 12,
+          "url": "https://luanpao82.github.io/asian-nonprofit-research/index.html"
+        },
+        {
+          "name": "Anti-criminalization by CoC",
+          "folder": "10-Research/coc_criminalization",
+          "desc": "Multilevel DiD on CoC responses to Grants Pass v. Johnson",
+          "last": "2026-11-13",
+          "files": 5994,
+          "git": true,
+          "dirty": 4,
+          "url": "https://luanpao82.github.io/coc-criminalization/"
+        },
+        {
+          "name": "CoC PLE Engagement",
+          "folder": "10-Research/coc-ple-engagement",
+          "desc": "Companion site: CoC governance and lived-experience engagement",
+          "last": "2026-10-02",
+          "files": 8,
+          "git": true,
+          "dirty": 0
+        },
+        {
+          "name": "Policy Signals & Revenue",
+          "folder": "10-Research/immigration-policy-nonprofit",
+          "desc": "Local immigration policy and nonprofit stakeholder support",
+          "last": "2026-09-02",
+          "files": 19,
+          "git": true,
+          "dirty": 0,
+          "url": "https://luanpao82.github.io/immigration-policy-nonprofit/"
+        },
+        {
+          "name": "SNU Case Study",
+          "folder": "10-Research/snu-case-study",
+          "desc": "Korean case-study manuscript based on Cnaan & An (2016)",
+          "last": "2026-04-16",
+          "files": 9,
+          "git": false,
+          "dirty": 0
+        },
+        {
+          "name": "State Immigration Policy",
+          "folder": "10-Research/state-immigration-policy",
+          "desc": "State policy and nonprofit financial capacity, TWFE panel",
+          "last": "2026-04-16",
+          "files": 38,
+          "git": true,
+          "dirty": 4,
+          "url": "https://luanpao82.github.io/state-immigration-policy/"
+        },
+        {
+          "name": "ARNOVA Conference Trend",
+          "folder": "10-Research/ARNOVA-conference-trend",
+          "desc": "Conference catalogs, 2012 onward",
+          "last": "2026-04-08",
+          "files": 17,
+          "git": false,
+          "dirty": 0
+        }
+      ]
+    },
+    {
+      "key": "30-Teaching",
+      "label": "Teaching",
+      "icon": "fa-chalkboard-user",
+      "projects": [
+        {
+          "name": "KNU 2027 (PAD7706)",
+          "folder": "30-Teaching/2027KNU",
+          "desc": "Syllabus, class materials and readings",
+          "last": "2026-11-17",
+          "files": 58,
+          "git": false,
+          "dirty": 0
+        },
+        {
+          "name": "PAD 3144 Seoul Study Abroad",
+          "folder": "30-Teaching/PAD3144_S2027",
+          "desc": "Spring 2027 program documents and promo video",
+          "last": "2026-09-25",
+          "files": 814,
+          "git": false,
+          "dirty": 0
+        },
+        {
+          "name": "Nonprofit Partners Conference 2026",
+          "folder": "30-Teaching/Nonprofit Partners Conference 2026",
+          "desc": "Program files, clips and dashboard outputs",
+          "last": "2026-09-24",
+          "files": 821,
+          "git": false,
+          "dirty": 0
+        },
+        {
+          "name": "PAD 6149 Capstone",
+          "folder": "30-Teaching/pad6149-capstone",
+          "desc": "Build Your Nonprofit, MNM capstone course site",
+          "last": "2026-08-22",
+          "files": 126,
+          "git": true,
+          "dirty": 5,
+          "url": "https://luanpao82.github.io/pad6149/"
+        },
+        {
+          "name": "Seoul Case Study (PAD 6958)",
+          "folder": "30-Teaching/seoul-case-study",
+          "desc": "Summer field-study course site",
+          "last": "2026-07-24",
+          "files": 24,
+          "git": true,
+          "dirty": 0,
+          "url": "https://luanpao82.github.io/seoul-case-study/"
+        },
+        {
+          "name": "PAD 6701 Analytical Techniques",
+          "folder": "30-Teaching/PAD6701",
+          "desc": "Course site: quantitative methods for public managers",
+          "last": "2026-06-23",
+          "files": 198,
+          "git": true,
+          "dirty": 0
+        },
+        {
+          "name": "Kyunghee 2026 Lecture",
+          "folder": "30-Teaching/Kyunghee 2026",
+          "desc": "Econometrics and social work research lecture",
+          "last": "2026-05-13",
+          "files": 42,
+          "git": false,
+          "dirty": 0
+        }
+      ]
+    },
+    {
+      "key": "40-Web",
+      "label": "Public Websites",
+      "icon": "fa-globe",
+      "projects": [
+        {
+          "name": "Seongho Homepage",
+          "folder": "40-Web/seongho-homepage",
+          "desc": "Personal academic site and this dashboard",
+          "last": "2026-12-04",
+          "files": 11,
+          "git": true,
+          "dirty": 4,
+          "url": "https://luanpao82.github.io/"
+        },
+        {
+          "name": "Sarang House",
+          "folder": "40-Web/sarang-house",
+          "desc": "Bilingual community site with daily news pipeline",
+          "last": "2026-12-03",
+          "files": 325,
+          "git": true,
+          "dirty": 1,
+          "url": "https://luanpao82.github.io/sarang-house/"
+        },
+        {
+          "name": "UCF SPA Korea",
+          "folder": "40-Web/ucf-spa-korea",
+          "desc": "Korea partnership presentation",
+          "last": "2026-04-07",
+          "files": 2,
+          "git": true,
+          "dirty": 1
+        }
+      ]
+    }
+  ]
+};
+  // <<< OBSIDIAN_MAP_END
+
+  function buildMap() {
+    const grid = document.getElementById('map-grid');
+    if (!grid) return;
+    const DAY = 86400000;
+    const ref = OBSIDIAN.scanned ? new Date(OBSIDIAN.scanned + 'T00:00:00') : new Date();
+    const ageDays = d => d ? Math.round((ref - new Date(d + 'T00:00:00')) / DAY) : Infinity;
+    let total = 0, hot = 0, dirtyRepos = 0;
+    let html = '';
+    for (const area of OBSIDIAN.areas) {
+      let rows = '';
+      for (const p of area.projects) {
+        total++;
+        const age = ageDays(p.last);
+        const heat = age <= 14 ? 'hot' : age <= 60 ? 'warm' : 'cold';
+        if (heat === 'hot') hot++;
+        if (p.dirty) dirtyRepos++;
+        const name = p.url
+          ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`
+          : esc(p.name);
+        const badges = [
+          p.git ? '<span class="map-badge">git</span>' : '<span class="map-badge plain">no git</span>',
+          p.dirty ? `<span class="map-badge warn">${p.dirty} uncommitted</span>` : '',
+          `<span class="map-badge plain">${p.files.toLocaleString()} files</span>`,
+        ].join('');
+        rows += `<div class="map-item" title="${esc(p.folder)}">
+          <span class="map-dot ${heat}"></span>
+          <span class="map-name">${name}</span>
+          <span class="map-date">${p.last ? esc(formatDate(p.last)) + " '" + p.last.slice(2, 4) : '—'}</span>
+          ${p.desc ? `<div class="map-desc">${esc(p.desc)}</div>` : ''}
+          <div class="map-badges">${badges}</div>
+        </div>`;
+      }
+      html += `<div class="map-area">
+        <div class="map-area-head">
+          <i class="fas ${esc(area.icon)}"></i>
+          <span class="map-area-name">${esc(area.label)}</span>
+          <span class="map-area-key">${esc(area.key)}</span>
+          <span class="map-area-count">${area.projects.length}</span>
+        </div>${rows}</div>`;
+    }
+    grid.innerHTML = html;
+    document.getElementById('map-count').textContent = `${total} projects · ${OBSIDIAN.areas.length} areas`;
+    document.getElementById('map-summary').innerHTML = `
+      <span><b>${hot}</b> active in last 14 days</span>
+      <span><b>${dirtyRepos}</b> repos with uncommitted changes</span>
+      <span class="map-legend"><span class="map-dot hot"></span>≤14d <span class="map-dot warm"></span>≤60d <span class="map-dot cold"></span>older</span>
+      <span>scanned ${OBSIDIAN.scanned ? esc(OBSIDIAN.scanned) : '—'}</span>`;
+  }
 
   // ── DERIVED TOTALS (single pass) ──
   const TOTALS = (() => {
@@ -2050,6 +2363,7 @@
 
   function initDashboard() {
     buildStats();
+    buildMap();
     buildPanels();
     animatePanels();
     setTimeout(buildBriefing, IS_MOBILE ? 100 : 800);
