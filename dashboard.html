@@ -1068,6 +1068,10 @@
     }
     .map-badge.warn { border-color: rgba(255,190,80,0.35); color: #ffbe50; }
     .map-badge.plain { border-color: rgba(138,155,181,0.25); color: var(--text-dim); }
+    .map-badge.done { border-color: rgba(120,220,160,0.4); color: #78dca0; }
+    .map-item.is-done .map-name,
+    .map-item.is-done .map-desc,
+    .map-item.is-done .map-date { opacity: 0.55; }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 768px) {
@@ -1522,15 +1526,6 @@
           "url": "https://luanpao82.github.io/immigration-policy-nonprofit/"
         },
         {
-          "name": "SNU Case Study",
-          "folder": "10-Research/snu-case-study",
-          "desc": "Korean case-study manuscript based on Cnaan & An (2016)",
-          "last": "2026-04-16",
-          "files": 9,
-          "git": false,
-          "dirty": 0
-        },
-        {
           "name": "State Immigration Policy",
           "folder": "10-Research/state-immigration-policy",
           "desc": "State policy and nonprofit financial capacity, TWFE panel",
@@ -1541,13 +1536,24 @@
           "url": "https://luanpao82.github.io/state-immigration-policy/"
         },
         {
+          "name": "SNU Case Study",
+          "folder": "10-Research/snu-case-study",
+          "desc": "Korean case-study manuscript based on Cnaan & An (2016)",
+          "last": "2026-04-16",
+          "files": 9,
+          "git": false,
+          "dirty": 0,
+          "done": true
+        },
+        {
           "name": "ARNOVA Conference Trend",
           "folder": "10-Research/ARNOVA-conference-trend",
           "desc": "Conference catalogs, 2012 onward",
           "last": "2026-04-08",
           "files": 17,
           "git": false,
-          "dirty": 0
+          "dirty": 0,
+          "done": true
         }
       ]
     },
@@ -1604,15 +1610,6 @@
           "url": "https://luanpao82.github.io/seoul-case-study/"
         },
         {
-          "name": "PAD 6701 Analytical Techniques",
-          "folder": "30-Teaching/PAD6701",
-          "desc": "Course site: quantitative methods for public managers",
-          "last": "2026-06-23",
-          "files": 198,
-          "git": true,
-          "dirty": 0
-        },
-        {
           "name": "Kyunghee 2026 Lecture",
           "folder": "30-Teaching/Kyunghee 2026",
           "desc": "Econometrics and social work research lecture",
@@ -1620,6 +1617,16 @@
           "files": 42,
           "git": false,
           "dirty": 0
+        },
+        {
+          "name": "PAD 6701 Analytical Techniques",
+          "folder": "30-Teaching/PAD6701",
+          "desc": "Course site: quantitative methods for public managers",
+          "last": "2026-06-23",
+          "files": 198,
+          "git": true,
+          "dirty": 0,
+          "done": true
         }
       ]
     },
@@ -1669,25 +1676,27 @@
     const DAY = 86400000;
     const ref = OBSIDIAN.scanned ? new Date(OBSIDIAN.scanned + 'T00:00:00') : new Date();
     const ageDays = d => d ? Math.round((ref - new Date(d + 'T00:00:00')) / DAY) : Infinity;
-    let total = 0, hot = 0, dirtyRepos = 0;
+    let total = 0, hot = 0, dirtyRepos = 0, doneCount = 0;
     let html = '';
     for (const area of OBSIDIAN.areas) {
       let rows = '';
       for (const p of area.projects) {
         total++;
         const age = ageDays(p.last);
-        const heat = age <= 14 ? 'hot' : age <= 60 ? 'warm' : 'cold';
+        const heat = p.done ? 'cold' : age <= 14 ? 'hot' : age <= 60 ? 'warm' : 'cold';
         if (heat === 'hot') hot++;
+        if (p.done) doneCount++;
         if (p.dirty) dirtyRepos++;
         const name = p.url
           ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`
           : esc(p.name);
         const badges = [
+          p.done ? '<span class="map-badge done">✓ done</span>' : '',
           p.git ? '<span class="map-badge">git</span>' : '<span class="map-badge plain">no git</span>',
           p.dirty ? `<span class="map-badge warn">${p.dirty} uncommitted</span>` : '',
           `<span class="map-badge plain">${p.files.toLocaleString()} files</span>`,
         ].join('');
-        rows += `<div class="map-item" title="${esc(p.folder)}">
+        rows += `<div class="map-item${p.done ? ' is-done' : ''}" title="${esc(p.folder)}">
           <span class="map-dot ${heat}"></span>
           <span class="map-name">${name}</span>
           <span class="map-date">${p.last ? esc(formatDate(p.last)) + " '" + p.last.slice(2, 4) : '—'}</span>
@@ -1708,6 +1717,7 @@
     document.getElementById('map-summary').innerHTML = `
       <span><b>${hot}</b> active in last 14 days</span>
       <span><b>${dirtyRepos}</b> repos with uncommitted changes</span>
+      <span><b>${doneCount}</b> done</span>
       <span class="map-legend"><span class="map-dot hot"></span>≤14d <span class="map-dot warm"></span>≤60d <span class="map-dot cold"></span>older</span>
       <span>scanned ${OBSIDIAN.scanned ? esc(OBSIDIAN.scanned) : '—'}</span>`;
   }
